@@ -1,0 +1,7 @@
+export { default as UDropdown } from './UDropdown.vue';
+export type {
+  Props as DropdownProps,
+  Emits as DropdownEmits,
+  Slots as DropdownSlots,
+  DropdownItem,
+} from './dropdown.types';

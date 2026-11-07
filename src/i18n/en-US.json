@@ -1,0 +1,13 @@
+{
+  "meta.title": "Dropdown",
+  "meta.description": "Action menu expanded from a trigger.",
+  "props.items": "Menu items.",
+  "props.open": "Whether open.",
+  "props.placement": "Alignment.",
+  "props.label": "Accessible name.",
+  "events.update:open": "Emitted when open state changes.",
+  "events.select": "Emitted when an item is selected.",
+  "slots.default": "Trigger element.",
+  "examples.BasicDemo": "Basic usage",
+  "props.appendTo": "Mount target; defaults to the global overlay container."
+}
