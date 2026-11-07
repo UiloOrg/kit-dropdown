@@ -6,7 +6,6 @@ Action menu expanded from a trigger.
 
 - Category：Overlay
 - Since：0.1.0
-- Docs：[dropdown](../../../docs/en/components/dropdown.md)
 
 ## Install
 
@@ -46,25 +45,25 @@ const items = [
 
 ### Props
 
-| Prop         | Type             | Default       | Description                                             |
-| ------------ | ---------------- | ------------- | ------------------------------------------------------- |
-| `appendTo?`  | `OverlayTarget`  | `—`           | Mount target; defaults to the global overlay container. |
-| `items?`     | `DropdownItem[]` | `—`           | Menu items.                                             |
-| `open?`      | `boolean`        | `false`       | Whether open.                                           |
-| `placement?` | `'bottom-start'  | 'bottom-end'` | `'bottom-start'`                                        | Alignment. |
-| `label?`     | `string`         | `—`           | Accessible name.                                        |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `appendTo?` | `OverlayTarget` | `—` | Mount target; defaults to the global overlay container. |
+| `items?` | `DropdownItem[]` | `—` | Menu items. |
+| `open?` | `boolean` | `false` | Whether open. |
+| `placement?` | `'bottom-start' | 'bottom-end'` | `'bottom-start'` | Alignment. |
+| `label?` | `string` | `—` | Accessible name. |
 
 ### Events
 
-| Event         | Payload           | Description                       |
-| ------------- | ----------------- | --------------------------------- |
-| `update:open` | `[open: boolean]` | Emitted when open state changes.  |
-| `select`      | `[key: string]`   | Emitted when an item is selected. |
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:open` | `[open: boolean]` | Emitted when open state changes. |
+| `select` | `[key: string]` | Emitted when an item is selected. |
 
 ### Slots
 
-| Slot      | Description      |
-| --------- | ---------------- |
+| Slot | Description |
+| --- | --- |
 | `default` | Trigger element. |
 
 ## Examples
