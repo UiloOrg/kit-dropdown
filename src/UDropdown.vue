@@ -58,7 +58,7 @@ const select = (item: DropdownItem): void => {
       :class="{ 'is-inline': inline }"
       :style="inline ? undefined : style"
       role="menu"
-      :aria-label="label || undefined"
+      v-bind="label ? { 'aria-label': label } : {}"
     >
       <button
         v-for="item in items"
