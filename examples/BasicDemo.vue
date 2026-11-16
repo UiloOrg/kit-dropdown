@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { UDropdown } from '@uilo/kit-dropdown';
@@ -12,6 +13,6 @@ const items = [
 
 <template>
   <UDropdown v-model:open="open" :items="items" label="更多操作">
-    <button type="button">更多</button>
+    <UButton size="sm">更多</UButton>
   </UDropdown>
 </template>

@@ -1,27 +1,36 @@
 <script setup lang="ts">
 import { resolveOverlayContainer, useAnchorStyle, useDismiss } from '@uilo/kit-overlay';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import type { DropdownItem, Emits, Props, Slots } from './dropdown.types';
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   items: () => [],
   open: false,
   placement: 'bottom-start',
   label: '',
+  inline: false,
 });
 const emit = defineEmits<Emits>();
-const to = computed(() => resolveOverlayContainer('dropdown', props.appendTo));
+const targetVersion = ref(0);
+const to = computed(() => {
+  void targetVersion.value;
+  return resolveOverlayContainer('dropdown', props.appendTo);
+});
 defineSlots<Slots>();
 
 const triggerEl = ref<HTMLElement | null>(null);
 const panelEl = ref<HTMLElement | null>(null);
 const open = computed(() => props.open);
+watch(open, (value) => {
+  if (value) targetVersion.value += 1;
+});
 const placement = computed(() => (props.placement === 'bottom-end' ? 'right' : 'bottom'));
 const style = useAnchorStyle(triggerEl, placement);
 
 const close = (): void => emit('update:open', false);
-useDismiss({ active: open, onDismiss: close, ignore: [triggerEl, panelEl] });
+const active = computed(() => open.value && !props.inline);
+useDismiss({ active, onDismiss: close, ignore: [triggerEl, panelEl] });
 
 const toggle = (): void => emit('update:open', !props.open);
 
@@ -33,15 +42,21 @@ const select = (item: DropdownItem): void => {
 </script>
 
 <template>
-  <span ref="triggerEl" class="u-dropdown__trigger" @click="toggle">
+  <span
+    ref="triggerEl"
+    class="u-dropdown__trigger"
+    :class="{ 'is-inline': inline }"
+    @click="toggle"
+  >
     <slot />
   </span>
-  <Teleport :to="to">
+  <Teleport :to="to" :disabled="inline === true">
     <div
-      v-if="open"
+      v-if="open || inline"
       ref="panelEl"
       class="u-dropdown"
-      :style="style"
+      :class="{ 'is-inline': inline }"
+      :style="inline ? undefined : style"
       role="menu"
       :aria-label="label || undefined"
     >
@@ -75,6 +90,19 @@ const select = (item: DropdownItem): void => {
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-md);
+}
+
+.u-dropdown__trigger.is-inline {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.u-dropdown.is-inline {
+  position: static;
+  margin-inline: auto;
+  box-shadow: none;
 }
 
 .u-dropdown__item {

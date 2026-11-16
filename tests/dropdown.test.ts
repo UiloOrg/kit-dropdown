@@ -24,3 +24,12 @@ describe('UDropdown', () => {
     wrapper.unmount();
   });
 });
+
+describe('inline 预览', () => {
+  it('同时渲染触发元素与浮层内容', () => {
+    const wrapper = mount(UDropdown, { props: { inline: true, items } });
+    expect(wrapper.find('.u-dropdown.is-inline').exists()).toBe(true);
+    expect(wrapper.find('.u-dropdown__trigger.is-inline').exists()).toBe(true);
+    wrapper.unmount();
+  });
+});

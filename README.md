@@ -6,17 +6,12 @@
 
 - 分类：浮层
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-dropdown
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-dropdown/style.css';
 ```
 
 ## 使用
@@ -41,17 +36,22 @@ const items = [
 </template>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+
 ## API
 
 ### 属性
 
-| 属性         | 类型             | 默认值        | 说明                                  |
-| ------------ | ---------------- | ------------- | ------------------------------------- |
-| `appendTo?`  | `OverlayTarget`  | `—`           | 挂载位置；默认使用全局 overlay 容器。 |
-| `items?`     | `DropdownItem[]` | `—`           | 菜单项。                              |
-| `open?`      | `boolean`        | `false`       | 是否展开。                            |
-| `placement?` | `'bottom-start'  | 'bottom-end'` | `'bottom-start'`                      | 对齐方式。 |
-| `label?`     | `string`         | `—`           | 可访问名称。                          |
+| 属性         | 类型             | 默认值        | 说明                                       |
+| ------------ | ---------------- | ------------- | ------------------------------------------ |
+| `appendTo?`  | `OverlayTarget`  | `—`           | 挂载位置；默认使用全局 overlay 容器。      |
+| `inline?`    | `boolean`        | `false`       | 内联渲染在文档流中，用于文档或嵌入式预览。 |
+| `items?`     | `DropdownItem[]` | `—`           | 菜单项。                                   |
+| `open?`      | `boolean`        | `false`       | 是否展开。                                 |
+| `placement?` | `'bottom-start'  | 'bottom-end'` | `'bottom-start'`                           | 对齐方式。 |
+| `label?`     | `string`         | `—`           | 可访问名称。                               |
 
 ### 事件
 
@@ -65,7 +65,3 @@ const items = [
 | 插槽      | 说明       |
 | --------- | ---------- |
 | `default` | 触发元素。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法

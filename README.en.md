@@ -6,17 +6,12 @@ Action menu expanded from a trigger.
 
 - Category：Overlay
 - Since：0.1.0
+- Repository：[UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-dropdown
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-dropdown/style.css';
 ```
 
 ## Usage
@@ -41,17 +36,22 @@ const items = [
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop         | Type             | Default       | Description                                             |
-| ------------ | ---------------- | ------------- | ------------------------------------------------------- |
-| `appendTo?`  | `OverlayTarget`  | `—`           | Mount target; defaults to the global overlay container. |
-| `items?`     | `DropdownItem[]` | `—`           | Menu items.                                             |
-| `open?`      | `boolean`        | `false`       | Whether open.                                           |
-| `placement?` | `'bottom-start'  | 'bottom-end'` | `'bottom-start'`                                        | Alignment. |
-| `label?`     | `string`         | `—`           | Accessible name.                                        |
+| Prop         | Type             | Default       | Description                                                       |
+| ------------ | ---------------- | ------------- | ----------------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget`  | `—`           | Mount target; defaults to the global overlay container.           |
+| `inline?`    | `boolean`        | `false`       | Render inline in the document flow for docs or embedded previews. |
+| `items?`     | `DropdownItem[]` | `—`           | Menu items.                                                       |
+| `open?`      | `boolean`        | `false`       | Whether open.                                                     |
+| `placement?` | `'bottom-start'  | 'bottom-end'` | `'bottom-start'`                                                  | Alignment. |
+| `label?`     | `string`         | `—`           | Accessible name.                                                  |
 
 ### Events
 
@@ -65,7 +65,3 @@ const items = [
 | Slot      | Description      |
 | --------- | ---------------- |
 | `default` | Trigger element. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
