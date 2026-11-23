@@ -8,6 +8,10 @@
   "events.update:open": "Emitted when open state changes.",
   "events.select": "Emitted when an item is selected.",
   "slots.default": "Trigger element.",
+  "slots.content": "Custom panel content; when provided, `items` are not rendered.",
+  "slots.item": "Custom menu item content; the scope provides the current item and index.",
   "examples.BasicDemo": "Basic usage",
-  "props.appendTo": "Mount target; defaults to the global overlay container."
+  "props.appendTo": "Mount target; defaults to the global overlay container.",
+  "examples.ContentDemo": "Custom panel",
+  "examples.GroupDemo": "Grouped menu"
 }

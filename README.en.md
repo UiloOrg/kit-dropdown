@@ -18,6 +18,7 @@ pnpm add @uilo/kit-dropdown
 
 ```vue
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { UDropdown } from '@uilo/kit-dropdown';
@@ -31,7 +32,7 @@ const items = [
 
 <template>
   <UDropdown v-model:open="open" :items="items" label="More actions">
-    <button type="button">More</button>
+    <UButton size="sm">More</UButton>
   </UDropdown>
 </template>
 ```
@@ -39,19 +40,28 @@ const items = [
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic usage
+- `ContentDemo.en-US.vue`: Custom panel
+- `GroupDemo.en-US.vue`: Grouped menu
 
 ## API
 
 ### Props
 
-| Prop         | Type             | Default       | Description                                                       |
-| ------------ | ---------------- | ------------- | ----------------------------------------------------------------- |
-| `appendTo?`  | `OverlayTarget`  | `—`           | Mount target; defaults to the global overlay container.           |
-| `inline?`    | `boolean`        | `false`       | Render inline in the document flow for docs or embedded previews. |
-| `items?`     | `DropdownItem[]` | `—`           | Menu items.                                                       |
-| `open?`      | `boolean`        | `false`       | Whether open.                                                     |
-| `placement?` | `'bottom-start'  | 'bottom-end'` | `'bottom-start'`                                                  | Alignment. |
-| `label?`     | `string`         | `—`           | Accessible name.                                                  |
+| Prop                   | Type             | Default      | Description                                                       |
+| ---------------------- | ---------------- | ------------ | ----------------------------------------------------------------- |
+| `appendTo?`            | `OverlayTarget`  | `—`          | Mount target; defaults to the global overlay container.           |
+| `inline?`              | `boolean`        | `false`      | Render inline in the document flow for docs or embedded previews. |
+| `items?`               | `DropdownItem[]` | `—`          | Menu items.                                                       |
+| `open?`                | `boolean`        | `false`      | Whether open.                                                     |
+| `placement?`           | `'bottom-start'  | 'bottom-end' | 'top-start'                                                       | 'top-end'` | `'bottom-start'` | Alignment. |
+| `label?`               | `string`         | `—`          | Accessible name.                                                  |
+| `manual?`              | `boolean`        | `false`      | —                                                                 |
+| `matchWidth?`          | `boolean`        | `false`      | —                                                                 |
+| `block?`               | `boolean`        | `false`      | —                                                                 |
+| `panelClass?`          | `string`         | `—`          | —                                                                 |
+| `panelId?`             | `string`         | `—`          | —                                                                 |
+| `contentRole?`         | `'menu'          | 'listbox'`   | `'menu'`                                                          | —          |
+| `ariaMultiselectable?` | `boolean`        | `—`          | —                                                                 |
 
 ### Events
 
@@ -62,6 +72,22 @@ const items = [
 
 ### Slots
 
-| Slot      | Description      |
-| --------- | ---------------- |
-| `default` | Trigger element. |
+| Slot      | Payload                                 | Description                                                              |
+| --------- | --------------------------------------- | ------------------------------------------------------------------------ |
+| `default` | —                                       | Trigger element.                                                         |
+| `content` | —                                       | Custom panel content; when provided, `items` are not rendered.           |
+| `item`    | `item: DropdownItem`<br>`index: number` | Custom menu item content; the scope provides the current item and index. |
+
+### Type definitions
+
+#### `DropdownItem`
+
+Dropdown item.
+
+| Field       | Type      | Default | Description                                                         |
+| ----------- | --------- | ------- | ------------------------------------------------------------------- |
+| `key`       | `string`  | `—`     | Unique key.                                                         |
+| `label`     | `string`  | `—`     | Visible label.                                                      |
+| `disabled?` | `boolean` | `false` | Whether disabled.                                                   |
+| `danger?`   | `boolean` | `false` | Whether danger.                                                     |
+| `group?`    | `string`  | `—`     | Group label; consecutive items with the same label render together. |

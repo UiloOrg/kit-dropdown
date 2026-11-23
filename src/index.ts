@@ -3,5 +3,6 @@ export type {
   Props as DropdownProps,
   Emits as DropdownEmits,
   Slots as DropdownSlots,
+  Expose as DropdownExpose,
   DropdownItem,
 } from './dropdown.types';

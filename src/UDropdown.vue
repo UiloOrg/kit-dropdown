@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { resolveOverlayContainer, useAnchorStyle, useDismiss } from '@uilo/kit-overlay';
+import {
+  resolveOverlayContainer,
+  useAnchorStyle,
+  useDismiss,
+  type Placement,
+} from '@uilo/kit-overlay';
 import { computed, ref, watch } from 'vue';
 
 import type { DropdownItem, Emits, Props, Slots } from './dropdown.types';
@@ -10,6 +15,13 @@ const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   placement: 'bottom-start',
   label: '',
   inline: false,
+  manual: false,
+  matchWidth: false,
+  block: false,
+  panelClass: '',
+  panelId: undefined,
+  contentRole: 'menu',
+  ariaMultiselectable: false,
 });
 const emit = defineEmits<Emits>();
 const targetVersion = ref(0);
@@ -25,8 +37,36 @@ const open = computed(() => props.open);
 watch(open, (value) => {
   if (value) targetVersion.value += 1;
 });
-const placement = computed(() => (props.placement === 'bottom-end' ? 'right' : 'bottom'));
-const style = useAnchorStyle(triggerEl, placement);
+const groups = computed(() => {
+  const result: { label: string; items: { item: DropdownItem; index: number }[] }[] = [];
+  props.items.forEach((item, index) => {
+    const label = item.group ?? '';
+    let group = result.find((entry) => entry.label === label);
+    if (!group) {
+      group = { label, items: [] };
+      result.push(group);
+    }
+    group.items.push({ item, index });
+  });
+  return result;
+});
+
+const placement = computed<Placement>(() =>
+  props.placement.startsWith('top') ? 'top' : props.placement === 'bottom-end' ? 'right' : 'bottom',
+);
+const style = useAnchorStyle(triggerEl, placement, { version: targetVersion });
+const panelStyle = computed(() => {
+  if (props.inline) return undefined;
+  const base = { ...style.value };
+  const width = panelEl.value?.offsetWidth ?? 0;
+  if (width && typeof window !== 'undefined') {
+    const left = Number.parseFloat(String(base.left ?? '0'));
+    const maxLeft = Math.max(8, window.innerWidth - width - 8);
+    base.left = `${Math.min(Math.max(8, left), maxLeft)}px`;
+  }
+  if (props.matchWidth) base.minWidth = `${triggerEl.value?.offsetWidth ?? 0}px`;
+  return base;
+});
 
 const close = (): void => emit('update:open', false);
 const active = computed(() => open.value && !props.inline);
@@ -39,39 +79,59 @@ const select = (item: DropdownItem): void => {
   emit('select', item.key);
   close();
 };
+
+defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: open, close, toggle });
 </script>
 
 <template>
   <span
     ref="triggerEl"
     class="u-dropdown__trigger"
-    :class="{ 'is-inline': inline }"
-    @click="toggle"
+    :class="{ 'is-inline': inline, 'is-block': block }"
+    @click="manual ? undefined : toggle()"
   >
     <slot />
   </span>
   <Teleport :to="to" :disabled="inline === true">
     <div
       v-if="open || inline"
+      :id="panelId"
       ref="panelEl"
       class="u-dropdown"
-      :class="{ 'is-inline': inline }"
-      :style="inline ? undefined : style"
-      role="menu"
-      v-bind="label ? { 'aria-label': label } : {}"
+      :class="[panelClass, { 'is-inline': inline }]"
+      :style="panelStyle"
+      :role="contentRole"
+      v-bind="{
+        ...(label ? { 'aria-label': label } : {}),
+        ...(ariaMultiselectable ? { 'aria-multiselectable': 'true' } : {}),
+      }"
     >
-      <button
-        v-for="item in items"
-        :key="item.key"
-        type="button"
-        role="menuitem"
-        class="u-dropdown__item"
-        :class="{ 'is-danger': item.danger }"
-        :disabled="item.disabled"
-        @click="select(item)"
-      >
-        {{ item.label }}
-      </button>
+      <slot v-if="$slots.content" name="content" />
+      <template v-else>
+        <div
+          v-for="group in groups"
+          :key="group.label || 'default'"
+          class="u-dropdown__group"
+          :role="group.label ? 'group' : undefined"
+          :aria-label="group.label || undefined"
+        >
+          <div v-if="group.label" class="u-dropdown__group-label">{{ group.label }}</div>
+          <button
+            v-for="entry in group.items"
+            :key="entry.item.key"
+            type="button"
+            role="menuitem"
+            class="u-dropdown__item"
+            :class="{ 'is-danger': entry.item.danger }"
+            :disabled="entry.item.disabled"
+            @click="select(entry.item)"
+          >
+            <slot name="item" :item="entry.item" :index="entry.index">
+              {{ entry.item.label }}
+            </slot>
+          </button>
+        </div>
+      </template>
     </div>
   </Teleport>
 </template>
@@ -92,6 +152,11 @@ const select = (item: DropdownItem): void => {
   box-shadow: var(--uilo-shadow-md);
 }
 
+.u-dropdown__trigger.is-block {
+  display: flex;
+  width: 100%;
+}
+
 .u-dropdown__trigger.is-inline {
   display: flex;
   justify-content: center;
@@ -103,6 +168,17 @@ const select = (item: DropdownItem): void => {
   position: static;
   margin-inline: auto;
   box-shadow: none;
+}
+
+.u-dropdown__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.u-dropdown__group-label {
+  padding: var(--uilo-space-1) var(--uilo-space-3);
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
 }
 
 .u-dropdown__item {
