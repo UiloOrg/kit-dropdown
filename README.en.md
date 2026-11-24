@@ -1,6 +1,8 @@
 # UDropdown Dropdown
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-dropdown/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Action menu expanded from a trigger.
 
@@ -47,21 +49,21 @@ const items = [
 
 ### Props
 
-| Prop                   | Type             | Default      | Description                                                       |
-| ---------------------- | ---------------- | ------------ | ----------------------------------------------------------------- |
-| `appendTo?`            | `OverlayTarget`  | `—`          | Mount target; defaults to the global overlay container.           |
-| `inline?`              | `boolean`        | `false`      | Render inline in the document flow for docs or embedded previews. |
-| `items?`               | `DropdownItem[]` | `—`          | Menu items.                                                       |
-| `open?`                | `boolean`        | `false`      | Whether open.                                                     |
-| `placement?`           | `'bottom-start'  | 'bottom-end' | 'top-start'                                                       | 'top-end'` | `'bottom-start'` | Alignment. |
-| `label?`               | `string`         | `—`          | Accessible name.                                                  |
-| `manual?`              | `boolean`        | `false`      | —                                                                 |
-| `matchWidth?`          | `boolean`        | `false`      | —                                                                 |
-| `block?`               | `boolean`        | `false`      | —                                                                 |
-| `panelClass?`          | `string`         | `—`          | —                                                                 |
-| `panelId?`             | `string`         | `—`          | —                                                                 |
-| `contentRole?`         | `'menu'          | 'listbox'`   | `'menu'`                                                          | —          |
-| `ariaMultiselectable?` | `boolean`        | `—`          | —                                                                 |
+| Prop                   | Type                                                         | Default          | Description                                                       |
+| ---------------------- | ------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------- |
+| `appendTo?`            | `OverlayTarget`                                              | `—`              | Mount target; defaults to the global overlay container.           |
+| `inline?`              | `boolean`                                                    | `false`          | Render inline in the document flow for docs or embedded previews. |
+| `items?`               | `DropdownItem[]`                                             | `—`              | Menu items.                                                       |
+| `open?`                | `boolean`                                                    | `false`          | Whether open.                                                     |
+| `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Alignment.                                                        |
+| `label?`               | `string`                                                     | `—`              | Accessible name.                                                  |
+| `manual?`              | `boolean`                                                    | `false`          | —                                                                 |
+| `matchWidth?`          | `boolean`                                                    | `false`          | —                                                                 |
+| `block?`               | `boolean`                                                    | `false`          | —                                                                 |
+| `panelClass?`          | `string`                                                     | `—`              | —                                                                 |
+| `panelId?`             | `string`                                                     | `—`              | —                                                                 |
+| `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | —                                                                 |
+| `ariaMultiselectable?` | `boolean`                                                    | `—`              | —                                                                 |
 
 ### Events
 
@@ -69,6 +71,16 @@ const items = [
 | ------------- | ----------------- | --------------------------------- |
 | `update:open` | `[open: boolean]` | Emitted when open state changes.  |
 | `select`      | `[key: string]`   | Emitted when an item is selected. |
+
+### Exposed API
+
+| Method    | Type                  | Description |
+| --------- | --------------------- | ----------- |
+| `trigger` | `HTMLElement \| null` | —           |
+| `panel`   | `HTMLElement \| null` | —           |
+| `isOpen`  | `boolean`             | —           |
+| `close`   | `() => void`          | —           |
+| `toggle`  | `() => void`          | —           |
 
 ### Slots
 

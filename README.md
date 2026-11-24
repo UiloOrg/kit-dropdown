@@ -1,6 +1,8 @@
 # UDropdown 下拉菜单
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-dropdown/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 触发器展开的操作菜单。
 
@@ -47,21 +49,21 @@ const items = [
 
 ### 属性
 
-| 属性                   | 类型             | 默认值       | 说明                                           |
-| ---------------------- | ---------------- | ------------ | ---------------------------------------------- |
-| `appendTo?`            | `OverlayTarget`  | `—`          | 挂载位置；默认使用全局 overlay 容器。          |
-| `inline?`              | `boolean`        | `false`      | 内联渲染在文档流中，用于文档或嵌入式预览。     |
-| `items?`               | `DropdownItem[]` | `—`          | 菜单项。                                       |
-| `open?`                | `boolean`        | `false`      | 是否展开。                                     |
-| `placement?`           | `'bottom-start'  | 'bottom-end' | 'top-start'                                    | 'top-end'`     | `'bottom-start'` | 对齐方式。 |
-| `label?`               | `string`         | `—`          | 可访问名称。                                   |
-| `manual?`              | `boolean`        | `false`      | 是否由外部控制展开（点击触发元素不自动切换）。 |
-| `matchWidth?`          | `boolean`        | `false`      | 面板最小宽度是否与触发元素一致。               |
-| `block?`               | `boolean`        | `false`      | 触发元素是否占满父级宽度。                     |
-| `panelClass?`          | `string`         | `—`          | 面板附加类名。                                 |
-| `panelId?`             | `string`         | `—`          | 面板 id，用于 aria-controls。                  |
-| `contentRole?`         | `'menu'          | 'listbox'`   | `'menu'`                                       | 面板语义角色。 |
-| `ariaMultiselectable?` | `boolean`        | `—`          | 面板是否为多选列表。                           |
+| 属性                   | 类型                                                         | 默认值           | 说明                                           |
+| ---------------------- | ------------------------------------------------------------ | ---------------- | ---------------------------------------------- |
+| `appendTo?`            | `OverlayTarget`                                              | `—`              | 挂载位置；默认使用全局 overlay 容器。          |
+| `inline?`              | `boolean`                                                    | `false`          | 内联渲染在文档流中，用于文档或嵌入式预览。     |
+| `items?`               | `DropdownItem[]`                                             | `—`              | 菜单项。                                       |
+| `open?`                | `boolean`                                                    | `false`          | 是否展开。                                     |
+| `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | 对齐方式。                                     |
+| `label?`               | `string`                                                     | `—`              | 可访问名称。                                   |
+| `manual?`              | `boolean`                                                    | `false`          | 是否由外部控制展开（点击触发元素不自动切换）。 |
+| `matchWidth?`          | `boolean`                                                    | `false`          | 面板最小宽度是否与触发元素一致。               |
+| `block?`               | `boolean`                                                    | `false`          | 触发元素是否占满父级宽度。                     |
+| `panelClass?`          | `string`                                                     | `—`              | 面板附加类名。                                 |
+| `panelId?`             | `string`                                                     | `—`              | 面板 id，用于 aria-controls。                  |
+| `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | 面板语义角色。                                 |
+| `ariaMultiselectable?` | `boolean`                                                    | `—`              | 面板是否为多选列表。                           |
 
 ### 事件
 
@@ -69,6 +71,16 @@ const items = [
 | ------------- | ----------------- | -------------- |
 | `update:open` | `[open: boolean]` | 展开状态变化。 |
 | `select`      | `[key: string]`   | 选中项。       |
+
+### 实例方法
+
+| 方法      | 类型                  | 说明           |
+| --------- | --------------------- | -------------- |
+| `trigger` | `HTMLElement \| null` | 触发元素。     |
+| `panel`   | `HTMLElement \| null` | 面板元素。     |
+| `isOpen`  | `boolean`             | 当前是否展开。 |
+| `close`   | `() => void`          | 关闭面板。     |
+| `toggle`  | `() => void`          | 切换展开状态。 |
 
 ### 插槽
 
