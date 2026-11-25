@@ -1,22 +1,22 @@
-# UDropdown 下拉菜单
+# UDropdown Dropdown
 
-简体中文 | [English](https://github.com/UiloOrg/kit-dropdown/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-dropdown/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-触发器展开的操作菜单。
+Action menu expanded from a trigger.
 
-- 分类：浮层
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
+- Category：Overlay
+- Since：0.1.0
+- Repository：[UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-dropdown
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -27,79 +27,79 @@ import { UDropdown } from '@uilo/kit-dropdown';
 
 const open = ref(false);
 const items = [
-  { key: 'edit', label: '编辑' },
-  { key: 'delete', label: '删除', danger: true },
+  { key: 'edit', label: 'Edit' },
+  { key: 'delete', label: 'Delete', danger: true },
 ];
 </script>
 
 <template>
-  <UDropdown v-model:open="open" :items="items" label="更多操作">
-    <UButton size="sm">更多</UButton>
+  <UDropdown v-model:open="open" :items="items" label="More actions">
+    <UButton size="sm">More</UButton>
   </UDropdown>
 </template>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `ContentDemo.vue`：自定义面板
-- `GroupDemo.vue`：分组菜单
+- `BasicDemo.en-US.vue`: Basic usage
+- `ContentDemo.en-US.vue`: Custom panel
+- `GroupDemo.en-US.vue`: Grouped menu
 
 ## API
 
-### 属性
+### Props
 
-| 属性                   | 类型                                                         | 默认值           | 说明                                           |
-| ---------------------- | ------------------------------------------------------------ | ---------------- | ---------------------------------------------- |
-| `appendTo?`            | `OverlayTarget`                                              | `—`              | 挂载位置；默认使用全局 overlay 容器。          |
-| `inline?`              | `boolean`                                                    | `false`          | 内联渲染在文档流中，用于文档或嵌入式预览。     |
-| `items?`               | `DropdownItem[]`                                             | `—`              | 菜单项。                                       |
-| `open?`                | `boolean`                                                    | `false`          | 是否展开。                                     |
-| `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | 对齐方式。                                     |
-| `label?`               | `string`                                                     | `—`              | 可访问名称。                                   |
-| `manual?`              | `boolean`                                                    | `false`          | 是否由外部控制展开（点击触发元素不自动切换）。 |
-| `matchWidth?`          | `boolean`                                                    | `false`          | 面板最小宽度是否与触发元素一致。               |
-| `block?`               | `boolean`                                                    | `false`          | 触发元素是否占满父级宽度。                     |
-| `panelClass?`          | `string`                                                     | `—`              | 面板附加类名。                                 |
-| `panelId?`             | `string`                                                     | `—`              | 面板 id，用于 aria-controls。                  |
-| `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | 面板语义角色。                                 |
-| `ariaMultiselectable?` | `boolean`                                                    | `—`              | 面板是否为多选列表。                           |
+| Prop                   | Type                                                         | Default          | Description                                                       |
+| ---------------------- | ------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------- |
+| `appendTo?`            | `OverlayTarget`                                              | `—`              | Mount target; defaults to the global overlay container.           |
+| `inline?`              | `boolean`                                                    | `false`          | Render inline in the document flow for docs or embedded previews. |
+| `items?`               | `DropdownItem[]`                                             | `—`              | Menu items.                                                       |
+| `open?`                | `boolean`                                                    | `false`          | Whether open.                                                     |
+| `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Alignment.                                                        |
+| `label?`               | `string`                                                     | `—`              | Accessible name.                                                  |
+| `manual?`              | `boolean`                                                    | `false`          | —                                                                 |
+| `matchWidth?`          | `boolean`                                                    | `false`          | —                                                                 |
+| `block?`               | `boolean`                                                    | `false`          | —                                                                 |
+| `panelClass?`          | `string`                                                     | `—`              | —                                                                 |
+| `panelId?`             | `string`                                                     | `—`              | —                                                                 |
+| `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | —                                                                 |
+| `ariaMultiselectable?` | `boolean`                                                    | `—`              | —                                                                 |
 
-### 事件
+### Events
 
-| 事件          | 参数              | 说明           |
-| ------------- | ----------------- | -------------- |
-| `update:open` | `[open: boolean]` | 展开状态变化。 |
-| `select`      | `[key: string]`   | 选中项。       |
+| Event         | Payload           | Description                       |
+| ------------- | ----------------- | --------------------------------- |
+| `update:open` | `[open: boolean]` | Emitted when open state changes.  |
+| `select`      | `[key: string]`   | Emitted when an item is selected. |
 
-### 实例方法
+### Exposed API
 
-| 方法      | 类型                  | 说明           |
-| --------- | --------------------- | -------------- |
-| `trigger` | `HTMLElement \| null` | 触发元素。     |
-| `panel`   | `HTMLElement \| null` | 面板元素。     |
-| `isOpen`  | `boolean`             | 当前是否展开。 |
-| `close`   | `() => void`          | 关闭面板。     |
-| `toggle`  | `() => void`          | 切换展开状态。 |
+| Method    | Type                  | Description |
+| --------- | --------------------- | ----------- |
+| `trigger` | `HTMLElement \| null` | —           |
+| `panel`   | `HTMLElement \| null` | —           |
+| `isOpen`  | `boolean`             | —           |
+| `close`   | `() => void`          | —           |
+| `toggle`  | `() => void`          | —           |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数                                    | 说明                                           |
-| --------- | --------------------------------------- | ---------------------------------------------- |
-| `default` | —                                       | 触发元素。                                     |
-| `content` | —                                       | 自定义面板内容；提供时不再渲染 `items`。       |
-| `item`    | `item: DropdownItem`<br>`index: number` | 自定义单个菜单项内容；作用域提供当前项与索引。 |
+| Slot      | Payload                                 | Description                                                              |
+| --------- | --------------------------------------- | ------------------------------------------------------------------------ |
+| `default` | —                                       | Trigger element.                                                         |
+| `content` | —                                       | Custom panel content; when provided, `items` are not rendered.           |
+| `item`    | `item: DropdownItem`<br>`index: number` | Custom menu item content; the scope provides the current item and index. |
 
-### 类型定义
+### Type definitions
 
 #### `DropdownItem`
 
-下拉项。
+Dropdown item.
 
-| 字段        | 类型      | 默认值  | 说明                                     |
-| ----------- | --------- | ------- | ---------------------------------------- |
-| `key`       | `string`  | `—`     | 唯一键。                                 |
-| `label`     | `string`  | `—`     | 可见文本。                               |
-| `disabled?` | `boolean` | `false` | 是否禁用。                               |
-| `danger?`   | `boolean` | `false` | 是否危险操作。                           |
-| `group?`    | `string`  | `—`     | 分组标题；相同分组标题的菜单项连续渲染。 |
+| Field       | Type      | Default | Description                                                         |
+| ----------- | --------- | ------- | ------------------------------------------------------------------- |
+| `key`       | `string`  | `—`     | Unique key.                                                         |
+| `label`     | `string`  | `—`     | Visible label.                                                      |
+| `disabled?` | `boolean` | `false` | Whether disabled.                                                   |
+| `danger?`   | `boolean` | `false` | Whether danger.                                                     |
+| `group?`    | `string`  | `—`     | Group label; consecutive items with the same label render together. |
