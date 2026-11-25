@@ -5,4 +5,4 @@ export type {
   Slots as DropdownSlots,
   Expose as DropdownExpose,
   DropdownItem,
-} from './dropdown.types';
+} from './UDropdown.vue';
