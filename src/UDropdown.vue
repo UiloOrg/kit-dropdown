@@ -43,7 +43,10 @@ export interface Props {
    * @default false
    * @en Render inline in the document flow for docs or embedded previews. */
   inline?: boolean;
-  /** 菜单项。 */
+  /**
+   * 菜单项。
+   * @en Menu item.
+   */
   items?: DropdownItem[];
   /**
    * 是否展开。
@@ -85,7 +88,10 @@ export interface Props {
   ariaMultiselectable?: boolean;
 }
 
-/** 下拉菜单事件。 */
+/**
+ * 下拉菜单事件。
+ * @en Dropdown events.
+ */
 export interface Emits {
   /** 展开状态变化。 */
   'update:open': [open: boolean];

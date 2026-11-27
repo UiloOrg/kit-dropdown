@@ -9,6 +9,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
+- 文档：[uilo.dev/zh-CN/components/dropdown](https://uilo.dev/zh-CN/components/dropdown)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-dropdown
 ```
 
 ## 使用
+
+```ts
+import { UDropdown } from '@uilo/kit-dropdown';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -39,11 +48,111 @@ const items = [
 </template>
 ```
 
-## 示例
+### 自定义面板
 
-- `BasicDemo.vue`：基础用法
-- `ContentDemo.vue`：自定义面板
-- `GroupDemo.vue`：分组菜单
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UDropdown } from '@uilo/kit-dropdown';
+
+const open = ref(false);
+const items = ['编辑', '删除'];
+</script>
+
+<template>
+  <UDropdown
+    v-model:open="open"
+    manual
+    block
+    match-width
+    panel-class="dropdown-content-demo"
+    panel-id="dropdown-content-demo"
+    content-role="listbox"
+    :aria-multiselectable="false"
+  >
+    <button type="button" class="trigger" @click="open = !open">打开自定义面板</button>
+    <template #content>
+      <button v-for="item in items" :key="item" type="button" class="item" @click="open = false">
+        {{ item }}
+      </button>
+    </template>
+  </UDropdown>
+</template>
+
+<style scoped>
+.trigger {
+  width: 100%;
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-primary);
+  cursor: pointer;
+}
+
+.item {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  border: 0;
+  border-radius: var(--uilo-radius-sm);
+  background: transparent;
+  color: var(--uilo-color-text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.item:hover {
+  background: var(--uilo-color-bg-accent);
+}
+</style>
+```
+
+### 分组菜单
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UDropdown, type DropdownItem } from '@uilo/kit-dropdown';
+
+const open = ref(false);
+const items: DropdownItem[] = [
+  { key: 'edit', label: '编辑', group: '操作' },
+  { key: 'duplicate', label: '复制', group: '操作' },
+  { key: 'archive', label: '归档', group: '危险操作' },
+  { key: 'delete', label: '删除', group: '危险操作', danger: true },
+];
+</script>
+
+<template>
+  <UDropdown v-model:open="open" :items="items" label="分组菜单">
+    <UButton size="sm">更多</UButton>
+    <template #item="{ item }">
+      <span class="menu-item" :class="{ 'is-danger': item.danger }">
+        {{ item.label }}
+        <span v-if="item.danger" class="menu-item__tag">危险</span>
+      </span>
+    </template>
+  </UDropdown>
+</template>
+
+<style scoped>
+.menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.menu-item__tag {
+  padding: 0 var(--uilo-space-1);
+  border-radius: var(--uilo-radius-xs);
+  background: var(--uilo-color-state-danger);
+  color: var(--uilo-color-text-inverse);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
 
 ## API
 

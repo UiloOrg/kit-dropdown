@@ -9,6 +9,7 @@ Action menu expanded from a trigger.
 - Category：Overlay
 - Since：0.1.0
 - Repository：[UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
+- Documentation：[uilo.dev/components/dropdown](https://uilo.dev/components/dropdown)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-dropdown
 ```
 
 ## Usage
+
+```ts
+import { UDropdown } from '@uilo/kit-dropdown';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -39,11 +48,111 @@ const items = [
 </template>
 ```
 
-## Examples
+### Custom panel
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `ContentDemo.en-US.vue`: Custom panel
-- `GroupDemo.en-US.vue`: Grouped menu
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UDropdown } from '@uilo/kit-dropdown';
+
+const open = ref(false);
+const items = ['Edit', 'Delete'];
+</script>
+
+<template>
+  <UDropdown
+    v-model:open="open"
+    manual
+    block
+    match-width
+    panel-class="dropdown-content-demo"
+    panel-id="dropdown-content-demo"
+    content-role="listbox"
+    :aria-multiselectable="false"
+  >
+    <button type="button" class="trigger" @click="open = !open">Open custom panel</button>
+    <template #content>
+      <button v-for="item in items" :key="item" type="button" class="item" @click="open = false">
+        {{ item }}
+      </button>
+    </template>
+  </UDropdown>
+</template>
+
+<style scoped>
+.trigger {
+  width: 100%;
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-primary);
+  cursor: pointer;
+}
+
+.item {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  border: 0;
+  border-radius: var(--uilo-radius-sm);
+  background: transparent;
+  color: var(--uilo-color-text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.item:hover {
+  background: var(--uilo-color-bg-accent);
+}
+</style>
+```
+
+### Grouped menu
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UDropdown, type DropdownItem } from '@uilo/kit-dropdown';
+
+const open = ref(false);
+const items: DropdownItem[] = [
+  { key: 'edit', label: 'Edit', group: 'Actions' },
+  { key: 'duplicate', label: 'Duplicate', group: 'Actions' },
+  { key: 'archive', label: 'Archive', group: 'Danger zone' },
+  { key: 'delete', label: 'Delete', group: 'Danger zone', danger: true },
+];
+</script>
+
+<template>
+  <UDropdown v-model:open="open" :items="items" label="Grouped menu">
+    <UButton size="sm">More</UButton>
+    <template #item="{ item }">
+      <span class="menu-item" :class="{ 'is-danger': item.danger }">
+        {{ item.label }}
+        <span v-if="item.danger" class="menu-item__tag">Danger</span>
+      </span>
+    </template>
+  </UDropdown>
+</template>
+
+<style scoped>
+.menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.menu-item__tag {
+  padding: 0 var(--uilo-space-1);
+  border-radius: var(--uilo-radius-xs);
+  background: var(--uilo-color-state-danger);
+  color: var(--uilo-color-text-inverse);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
 
 ## API
 
