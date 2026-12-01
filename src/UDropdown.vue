@@ -29,6 +29,12 @@ export interface DropdownItem {
    */
   danger?: boolean;
   /**
+   * 是否选中；仅在 `contentRole="listbox"` 时生效。
+   * @en Whether selected; only used when `contentRole="listbox"`.
+   * @default false
+   */
+  selected?: boolean;
+  /**
    * 分组标题；相同分组标题的菜单项连续渲染。
    * @en Group label; consecutive items with the same label render together.
    */
@@ -86,6 +92,12 @@ export interface Props {
   contentRole?: 'menu' | 'listbox';
   /** 面板是否为多选列表。 */
   ariaMultiselectable?: boolean;
+  /**
+   * 选中项后是否关闭面板。
+   * @en Whether to close the panel after selecting an item.
+   * @default true
+   */
+  closeOnSelect?: boolean;
 }
 
 /**
@@ -126,7 +138,7 @@ export interface Expose {
 
 <script setup lang="ts">
 import { useAnchorStyle, useDismiss, useOverlayContainer, type Placement } from '@uilo/kit-overlay';
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 
 const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   items: () => [],
@@ -141,6 +153,7 @@ const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   panelId: undefined,
   contentRole: 'menu',
   ariaMultiselectable: false,
+  closeOnSelect: true,
 });
 const emit = defineEmits<Emits>();
 const targetVersion = ref(0);
@@ -208,8 +221,64 @@ const toggle = (): void => emit('update:open', !props.open);
 const select = (item: DropdownItem): void => {
   if (item.disabled) return;
   emit('select', item.key);
-  close();
+  if (props.closeOnSelect) close();
 };
+
+const enabledItems = (): HTMLButtonElement[] => [
+  ...(panelEl.value?.querySelectorAll<HTMLButtonElement>('.u-dropdown__item:not(:disabled)') ?? []),
+];
+
+const onTriggerKeydown = (event: KeyboardEvent): void => {
+  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+  event.preventDefault();
+  if (!props.open) emit('update:open', true);
+  void nextTick(() => {
+    const items = enabledItems();
+    (event.key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
+  });
+};
+
+const focusByKey = (items: HTMLButtonElement[], key: string, current: number): void => {
+  if (key === 'Home') {
+    items[0]?.focus();
+    return;
+  }
+  if (key === 'End') {
+    items.at(-1)?.focus();
+    return;
+  }
+  if (key !== 'ArrowDown' && key !== 'ArrowUp') return;
+  if (current < 0) {
+    (key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
+    return;
+  }
+  const next =
+    key === 'ArrowDown'
+      ? (current + 1) % items.length
+      : (current - 1 + items.length) % items.length;
+  items[next]?.focus();
+};
+
+const onPanelKeydown = (event: KeyboardEvent): void => {
+  const items = enabledItems();
+  if (!items.length) return;
+  if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+    event.preventDefault();
+    focusByKey(items, event.key, items.indexOf(document.activeElement as HTMLButtonElement));
+    return;
+  }
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  event.stopPropagation();
+  close();
+  triggerEl.value?.querySelector<HTMLElement>('button, [tabindex]')?.focus();
+};
+
+watch(open, async (value) => {
+  if (!value || props.inline) return;
+  await nextTick();
+  enabledItems()[0]?.focus();
+});
 
 defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: open, close, toggle });
 </script>
@@ -220,6 +289,7 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: open, close, toggle }
     class="u-dropdown__trigger"
     :class="{ 'is-inline': inline, 'is-block': block }"
     @click="manual ? undefined : toggle()"
+    @keydown="onTriggerKeydown"
   >
     <slot />
   </span>
@@ -236,6 +306,7 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: open, close, toggle }
         ...(label ? { 'aria-label': label } : {}),
         ...(ariaMultiselectable ? { 'aria-multiselectable': 'true' } : {}),
       }"
+      @keydown="onPanelKeydown"
     >
       <slot v-if="$slots.content" name="content" />
       <template v-else>
@@ -251,7 +322,8 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: open, close, toggle }
             v-for="entry in group.items"
             :key="entry.item.key"
             type="button"
-            role="menuitem"
+            :role="contentRole === 'listbox' ? 'option' : 'menuitem'"
+            :aria-selected="contentRole === 'listbox' ? Boolean(entry.item.selected) : undefined"
             class="u-dropdown__item"
             :class="{ 'is-danger': entry.item.danger }"
             :disabled="entry.item.disabled"

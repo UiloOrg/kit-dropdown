@@ -1,15 +1,19 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+
 import { UDropdown } from '@uilo/kit-dropdown';
 
 const items = [
-  { key: 'edit', label: '编辑' },
-  { key: 'delete', label: '删除', danger: true },
+  { key: 'edit', label: 'Edit' },
+  { key: 'delete', label: 'Delete', danger: true },
 ];
 </script>
 
 <template>
   <div class="gallery-demo">
-    <div class="wide"><UDropdown inline :open="true" :items="items" label="More" /></div>
+    <UDropdown inline :open="true" :items="items" label="More actions">
+      <UButton size="sm">More actions</UButton>
+    </UDropdown>
   </div>
 </template>
 
@@ -17,79 +21,34 @@ const items = [
 .gallery-demo {
   box-sizing: border-box;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--uilo-space-2);
-  width: 180px;
-  padding: var(--uilo-space-3);
-  border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-surface);
-  box-shadow: var(--uilo-shadow-sm);
-}
-
-.gallery-demo > * {
-  flex-shrink: 0;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--uilo-space-2);
-}
-
-.block {
-  position: relative;
-  width: 100%;
-  height: 64px;
-}
-
-.media {
-  width: 100%;
-}
-
-.bar {
-  padding: var(--uilo-space-1) var(--uilo-space-2);
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-secondary);
-  font-size: var(--uilo-font-size-12);
-}
-
-.cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-brand-100);
-  color: var(--uilo-color-brand-700);
-  font-size: var(--uilo-font-size-12);
-}
-
-.wide {
-  width: 100%;
-}
-
-.caption {
-  color: var(--uilo-color-text-secondary);
-  font-size: var(--uilo-font-size-12);
-}
-
-.block__lines {
-  display: flex;
   flex-direction: column;
-  gap: var(--uilo-space-1);
+  align-items: center;
+  justify-content: center;
+  width: 200px;
   padding: var(--uilo-space-2);
+  border-radius: var(--uilo-radius-lg);
+  background-color: var(--uilo-color-bg-subtle);
 }
 
-.block__lines i {
-  height: var(--uilo-space-1);
-  border-radius: var(--uilo-radius-full);
-  background: var(--uilo-color-border-subtle);
+.gallery-demo :deep(.u-dropdown__trigger) {
+  margin-bottom: 6px;
 }
 
-.block__lines i:last-child {
-  width: 60%;
+.gallery-demo :deep(.u-dropdown__trigger .u-button) {
+  height: 24px;
+  padding: 0 var(--uilo-space-2);
+  font-size: var(--uilo-font-size-12);
+}
+
+.gallery-demo :deep(.u-dropdown) {
+  width: 142px;
+  padding: var(--uilo-space-1);
+  border-radius: var(--uilo-radius-md);
+  box-shadow: var(--uilo-shadow-md);
+}
+
+.gallery-demo :deep(.u-dropdown__item) {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  font-size: var(--uilo-font-size-12);
 }
 </style>

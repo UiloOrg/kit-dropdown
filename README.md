@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-dropdown/blob/main/READM
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Action menu expanded from a trigger.
+Action menu expanded from a trigger with groups, keyboard navigation, custom content and list semantics.
 
 - Category：Overlay
 - Since：0.1.0
@@ -158,21 +158,22 @@ const items: DropdownItem[] = [
 
 ### Props
 
-| Prop                   | Type                                                         | Default          | Description                                                       |
-| ---------------------- | ------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------- |
-| `appendTo?`            | `OverlayTarget`                                              | `—`              | Mount target; defaults to the global overlay container.           |
-| `inline?`              | `boolean`                                                    | `false`          | Render inline in the document flow for docs or embedded previews. |
-| `items?`               | `DropdownItem[]`                                             | `—`              | Menu items.                                                       |
-| `open?`                | `boolean`                                                    | `false`          | Whether open.                                                     |
-| `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Alignment.                                                        |
-| `label?`               | `string`                                                     | `—`              | Accessible name.                                                  |
-| `manual?`              | `boolean`                                                    | `false`          | —                                                                 |
-| `matchWidth?`          | `boolean`                                                    | `false`          | —                                                                 |
-| `block?`               | `boolean`                                                    | `false`          | —                                                                 |
-| `panelClass?`          | `string`                                                     | `—`              | —                                                                 |
-| `panelId?`             | `string`                                                     | `—`              | —                                                                 |
-| `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | —                                                                 |
-| `ariaMultiselectable?` | `boolean`                                                    | `—`              | —                                                                 |
+| Prop                   | Type                                                         | Default          | Description                                                                     |
+| ---------------------- | ------------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------- |
+| `appendTo?`            | `OverlayTarget`                                              | `—`              | Mount target; defaults to the global overlay container.                         |
+| `inline?`              | `boolean`                                                    | `false`          | Render inline in the document flow for docs or previews.                        |
+| `items?`               | `DropdownItem[]`                                             | `—`              | Menu items.                                                                     |
+| `open?`                | `boolean`                                                    | `false`          | Whether open.                                                                   |
+| `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Alignment.                                                                      |
+| `label?`               | `string`                                                     | `—`              | Accessible name.                                                                |
+| `manual?`              | `boolean`                                                    | `false`          | Whether opening is controlled externally; clicking the trigger does not toggle. |
+| `matchWidth?`          | `boolean`                                                    | `false`          | Whether the panel minimum width matches the trigger.                            |
+| `block?`               | `boolean`                                                    | `false`          | Whether the trigger fills its parent width.                                     |
+| `panelClass?`          | `string`                                                     | `—`              | Extra panel class.                                                              |
+| `panelId?`             | `string`                                                     | `—`              | Panel id used by aria-controls.                                                 |
+| `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | Panel semantic role.                                                            |
+| `ariaMultiselectable?` | `boolean`                                                    | `—`              | Whether the panel is a multi-select list.                                       |
+| `closeOnSelect?`       | `boolean`                                                    | `true`           | Whether to close the panel after selecting an item.                             |
 
 ### Events
 
@@ -196,7 +197,7 @@ const items: DropdownItem[] = [
 | Slot      | Payload                                 | Description                                                              |
 | --------- | --------------------------------------- | ------------------------------------------------------------------------ |
 | `default` | —                                       | Trigger element.                                                         |
-| `content` | —                                       | Custom panel content; when provided, `items` are not rendered.           |
+| `content` | —                                       | Custom panel content; when provided, items are not rendered.             |
 | `item`    | `item: DropdownItem`<br>`index: number` | Custom menu item content; the scope provides the current item and index. |
 
 ### Type definitions
@@ -211,4 +212,5 @@ Dropdown item.
 | `label`     | `string`  | `—`     | Visible label.                                                      |
 | `disabled?` | `boolean` | `false` | Whether disabled.                                                   |
 | `danger?`   | `boolean` | `false` | Whether danger.                                                     |
+| `selected?` | `boolean` | `false` | Whether selected; only used when `contentRole="listbox"`.           |
 | `group?`    | `string`  | `—`     | Group label; consecutive items with the same label render together. |

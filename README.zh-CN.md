@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-触发器展开的操作菜单。
+触发器展开的操作菜单，支持分组、键盘导航、自定义内容与列表语义。
 
 - 分类：浮层
 - 起始版本：0.1.0
@@ -173,6 +173,7 @@ const items: DropdownItem[] = [
 | `panelId?`             | `string`                                                     | `—`              | 面板 id，用于 aria-controls。                  |
 | `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | 面板语义角色。                                 |
 | `ariaMultiselectable?` | `boolean`                                                    | `—`              | 面板是否为多选列表。                           |
+| `closeOnSelect?`       | `boolean`                                                    | `true`           | 选中项后是否关闭面板。                         |
 
 ### 事件
 
@@ -205,10 +206,11 @@ const items: DropdownItem[] = [
 
 下拉项。
 
-| 字段        | 类型      | 默认值  | 说明                                     |
-| ----------- | --------- | ------- | ---------------------------------------- |
-| `key`       | `string`  | `—`     | 唯一键。                                 |
-| `label`     | `string`  | `—`     | 可见文本。                               |
-| `disabled?` | `boolean` | `false` | 是否禁用。                               |
-| `danger?`   | `boolean` | `false` | 是否危险操作。                           |
-| `group?`    | `string`  | `—`     | 分组标题；相同分组标题的菜单项连续渲染。 |
+| 字段        | 类型      | 默认值  | 说明                                            |
+| ----------- | --------- | ------- | ----------------------------------------------- |
+| `key`       | `string`  | `—`     | 唯一键。                                        |
+| `label`     | `string`  | `—`     | 可见文本。                                      |
+| `disabled?` | `boolean` | `false` | 是否禁用。                                      |
+| `danger?`   | `boolean` | `false` | 是否危险操作。                                  |
+| `selected?` | `boolean` | `false` | 是否选中；仅在 `contentRole="listbox"` 时生效。 |
+| `group?`    | `string`  | `—`     | 分组标题；相同分组标题的菜单项连续渲染。        |
