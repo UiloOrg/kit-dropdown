@@ -170,7 +170,22 @@ const groups = computed(() => {
 const placement = computed<Placement>(() =>
   props.placement.startsWith('top') ? 'top' : props.placement === 'bottom-end' ? 'right' : 'bottom',
 );
-const style = useAnchorStyle(triggerEl, placement, { version: targetVersion });
+const panelSize = ref({ width: 0, height: 0 });
+watch(
+  panelEl,
+  (element) => {
+    if (!element) {
+      panelSize.value = { width: 0, height: 0 };
+      return;
+    }
+    const next = { width: element.offsetWidth, height: element.offsetHeight };
+    if (next.width !== panelSize.value.width || next.height !== panelSize.value.height) {
+      panelSize.value = next;
+    }
+  },
+  { flush: 'post' },
+);
+const style = useAnchorStyle(triggerEl, placement, { version: targetVersion, panelSize });
 const panelStyle = computed(() => {
   if (props.inline) return undefined;
   const base = { ...style.value };
