@@ -64,6 +64,12 @@ export interface Props {
    * @default 'bottom-start'
    */
   placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+  /**
+   * 空间不足时是否自动翻转。
+   * @en Whether to flip automatically when space is insufficient.
+   * @default true
+   */
+  adaptive?: boolean;
   /** 可访问名称。 */
   label?: string;
   /**
@@ -144,6 +150,7 @@ const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   items: () => [],
   open: false,
   placement: 'bottom-start',
+  adaptive: true,
   label: '',
   inline: false,
   manual: false,
@@ -198,7 +205,11 @@ watch(
   },
   { flush: 'post' },
 );
-const style = useAnchorStyle(triggerEl, placement, { version: targetVersion, panelSize });
+const style = useAnchorStyle(triggerEl, placement, {
+  version: targetVersion,
+  panelSize,
+  adaptive: computed(() => props.adaptive),
+});
 const panelStyle = computed(() => {
   if (props.inline) return undefined;
   const base = { ...style.value };

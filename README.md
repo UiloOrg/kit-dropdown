@@ -165,6 +165,7 @@ const items: DropdownItem[] = [
 | `items?`               | `DropdownItem[]`                                             | `—`              | Menu items.                                                                     |
 | `open?`                | `boolean`                                                    | `false`          | Whether open.                                                                   |
 | `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Alignment.                                                                      |
+| `adaptive?`            | `boolean`                                                    | `true`           | Whether to flip automatically when space is insufficient.                       |
 | `label?`               | `string`                                                     | `—`              | Accessible name.                                                                |
 | `manual?`              | `boolean`                                                    | `false`          | Whether opening is controlled externally; clicking the trigger does not toggle. |
 | `matchWidth?`          | `boolean`                                                    | `false`          | Whether the panel minimum width matches the trigger.                            |

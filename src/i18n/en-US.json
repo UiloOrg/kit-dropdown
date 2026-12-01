@@ -6,6 +6,7 @@
   "props.items": "Menu items.",
   "props.open": "Whether open.",
   "props.placement": "Alignment.",
+  "props.adaptive": "Whether to flip automatically when space is insufficient.",
   "props.label": "Accessible name.",
   "props.manual": "Whether opening is controlled externally; clicking the trigger does not toggle.",
   "props.matchWidth": "Whether the panel minimum width matches the trigger.",

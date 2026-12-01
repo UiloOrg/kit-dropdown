@@ -6,6 +6,7 @@
   "props.items": "菜单项。",
   "props.open": "是否展开。",
   "props.placement": "对齐方式。",
+  "props.adaptive": "空间不足时是否自动翻转。",
   "props.label": "可访问名称。",
   "props.manual": "是否由外部控制展开（点击触发元素不自动切换）。",
   "props.matchWidth": "面板最小宽度是否与触发元素一致。",

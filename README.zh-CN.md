@@ -165,6 +165,7 @@ const items: DropdownItem[] = [
 | `items?`               | `DropdownItem[]`                                             | `—`              | 菜单项。                                       |
 | `open?`                | `boolean`                                                    | `false`          | 是否展开。                                     |
 | `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | 对齐方式。                                     |
+| `adaptive?`            | `boolean`                                                    | `true`           | 空间不足时是否自动翻转。                       |
 | `label?`               | `string`                                                     | `—`              | 可访问名称。                                   |
 | `manual?`              | `boolean`                                                    | `false`          | 是否由外部控制展开（点击触发元素不自动切换）。 |
 | `matchWidth?`          | `boolean`                                                    | `false`          | 面板最小宽度是否与触发元素一致。               |
