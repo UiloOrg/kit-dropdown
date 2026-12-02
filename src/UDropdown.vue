@@ -145,8 +145,8 @@ export interface Expose {
 <script setup lang="ts">
 import { useAnchorStyle, useDismiss, useOverlayContainer, type Placement } from '@uilo/kit-overlay';
 import { computed, nextTick, ref, watch } from 'vue';
-
-const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
+import { useComponentProps } from '@uilo/kit-config';
+const rawProps = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   items: () => [],
   open: false,
   placement: 'bottom-start',
@@ -163,14 +163,15 @@ const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   closeOnSelect: true,
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UDropdown', rawProps);
 const targetVersion = ref(0);
 const to = useOverlayContainer('dropdown', () => props.appendTo);
 defineSlots<Slots>();
 
 const triggerEl = ref<HTMLElement | null>(null);
 const panelEl = ref<HTMLElement | null>(null);
-const open = computed(() => props.open);
-watch(open, (value) => {
+const resolvedOpen = computed(() => props.open);
+watch(resolvedOpen, (value) => {
   if (value) targetVersion.value += 1;
 });
 const groups = computed(() => {
@@ -187,7 +188,7 @@ const groups = computed(() => {
   return result;
 });
 
-const placement = computed<Placement>(() =>
+const resolvedPlacement = computed<Placement>(() =>
   props.placement.startsWith('top') ? 'top' : props.placement === 'bottom-end' ? 'right' : 'bottom',
 );
 const panelSize = ref({ width: 0, height: 0 });
@@ -205,7 +206,7 @@ watch(
   },
   { flush: 'post' },
 );
-const style = useAnchorStyle(triggerEl, placement, {
+const style = useAnchorStyle(triggerEl, resolvedPlacement, {
   version: targetVersion,
   panelSize,
   adaptive: computed(() => props.adaptive),
@@ -224,7 +225,7 @@ const panelStyle = computed(() => {
 });
 
 const close = (): void => emit('update:open', false);
-const active = computed(() => open.value && !props.inline);
+const active = computed(() => resolvedOpen.value && !props.inline);
 useDismiss({ active, onDismiss: close, ignore: [triggerEl, panelEl] });
 
 const toggle = (): void => emit('update:open', !props.open);
@@ -285,13 +286,13 @@ const onPanelKeydown = (event: KeyboardEvent): void => {
   triggerEl.value?.querySelector<HTMLElement>('button, [tabindex]')?.focus();
 };
 
-watch(open, async (value) => {
+watch(resolvedOpen, async (value) => {
   if (!value || props.inline) return;
   await nextTick();
   enabledItems()[0]?.focus();
 });
 
-defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: open, close, toggle });
+defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close, toggle });
 </script>
 
 <template>
@@ -306,7 +307,7 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: open, close, toggle }
   </span>
   <Teleport :to="to" :disabled="inline === true">
     <div
-      v-if="open || inline"
+      v-if="resolvedOpen || inline"
       :id="panelId"
       ref="panelEl"
       class="u-dropdown"

@@ -162,18 +162,18 @@ const items: DropdownItem[] = [
 | ---------------------- | ------------------------------------------------------------ | ---------------- | ---------------------------------------------- |
 | `appendTo?`            | `OverlayTarget`                                              | `—`              | 挂载位置；默认使用全局 overlay 容器。          |
 | `inline?`              | `boolean`                                                    | `false`          | 内联渲染在文档流中，用于文档或嵌入式预览。     |
-| `items?`               | `DropdownItem[]`                                             | `—`              | 菜单项。                                       |
+| `items?`               | `DropdownItem[]`                                             | `[]`             | 菜单项。                                       |
 | `open?`                | `boolean`                                                    | `false`          | 是否展开。                                     |
 | `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | 对齐方式。                                     |
 | `adaptive?`            | `boolean`                                                    | `true`           | 空间不足时是否自动翻转。                       |
-| `label?`               | `string`                                                     | `—`              | 可访问名称。                                   |
+| `label?`               | `string`                                                     | `''`             | 可访问名称。                                   |
 | `manual?`              | `boolean`                                                    | `false`          | 是否由外部控制展开（点击触发元素不自动切换）。 |
 | `matchWidth?`          | `boolean`                                                    | `false`          | 面板最小宽度是否与触发元素一致。               |
 | `block?`               | `boolean`                                                    | `false`          | 触发元素是否占满父级宽度。                     |
-| `panelClass?`          | `string`                                                     | `—`              | 面板附加类名。                                 |
+| `panelClass?`          | `string`                                                     | `''`             | 面板附加类名。                                 |
 | `panelId?`             | `string`                                                     | `—`              | 面板 id，用于 aria-controls。                  |
 | `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | 面板语义角色。                                 |
-| `ariaMultiselectable?` | `boolean`                                                    | `—`              | 面板是否为多选列表。                           |
+| `ariaMultiselectable?` | `boolean`                                                    | `false`          | 面板是否为多选列表。                           |
 | `closeOnSelect?`       | `boolean`                                                    | `true`           | 选中项后是否关闭面板。                         |
 
 ### 事件

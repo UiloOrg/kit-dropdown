@@ -162,18 +162,18 @@ const items: DropdownItem[] = [
 | ---------------------- | ------------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------- |
 | `appendTo?`            | `OverlayTarget`                                              | `—`              | Mount target; defaults to the global overlay container.                         |
 | `inline?`              | `boolean`                                                    | `false`          | Render inline in the document flow for docs or previews.                        |
-| `items?`               | `DropdownItem[]`                                             | `—`              | Menu items.                                                                     |
+| `items?`               | `DropdownItem[]`                                             | `[]`             | Menu items.                                                                     |
 | `open?`                | `boolean`                                                    | `false`          | Whether open.                                                                   |
 | `placement?`           | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Alignment.                                                                      |
 | `adaptive?`            | `boolean`                                                    | `true`           | Whether to flip automatically when space is insufficient.                       |
-| `label?`               | `string`                                                     | `—`              | Accessible name.                                                                |
+| `label?`               | `string`                                                     | `''`             | Accessible name.                                                                |
 | `manual?`              | `boolean`                                                    | `false`          | Whether opening is controlled externally; clicking the trigger does not toggle. |
 | `matchWidth?`          | `boolean`                                                    | `false`          | Whether the panel minimum width matches the trigger.                            |
 | `block?`               | `boolean`                                                    | `false`          | Whether the trigger fills its parent width.                                     |
-| `panelClass?`          | `string`                                                     | `—`              | Extra panel class.                                                              |
+| `panelClass?`          | `string`                                                     | `''`             | Extra panel class.                                                              |
 | `panelId?`             | `string`                                                     | `—`              | Panel id used by aria-controls.                                                 |
 | `contentRole?`         | `'menu' \| 'listbox'`                                        | `'menu'`         | Panel semantic role.                                                            |
-| `ariaMultiselectable?` | `boolean`                                                    | `—`              | Whether the panel is a multi-select list.                                       |
+| `ariaMultiselectable?` | `boolean`                                                    | `false`          | Whether the panel is a multi-select list.                                       |
 | `closeOnSelect?`       | `boolean`                                                    | `true`           | Whether to close the panel after selecting an item.                             |
 
 ### Events
