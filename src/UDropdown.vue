@@ -397,6 +397,7 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close, 
 }
 
 .u-dropdown__item {
+  min-height: var(--uilo-control-height-touch-min);
   padding: var(--uilo-space-2) var(--uilo-space-3);
   border: 0;
   border-radius: var(--uilo-radius-sm);
