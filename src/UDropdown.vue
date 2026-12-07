@@ -359,9 +359,9 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close, 
 .u-dropdown {
   display: flex;
   flex-direction: column;
-  min-width: 160px;
+  min-width: var(--uilo-size-160);
   padding: var(--uilo-space-1);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-md);
@@ -376,7 +376,7 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close, 
   display: flex;
   justify-content: center;
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: var(--uilo-size-8);
 }
 
 .u-dropdown.is-inline {
