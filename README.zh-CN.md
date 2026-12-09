@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UDropdown 下拉菜单
 
 [English](https://github.com/UiloOrg/kit-dropdown/blob/main/README.md) | 简体中文
@@ -144,6 +151,8 @@ const items: DropdownItem[] = [
 | `label?`               | `string`                                                     | `''`             | 可访问名称。                                   |
 | `manual?`              | `boolean`                                                    | `false`          | 是否由外部控制展开（点击触发元素不自动切换）。 |
 | `matchWidth?`          | `boolean`                                                    | `false`          | 面板最小宽度是否与触发元素一致。               |
+| `dock?`                | `'bottom'`                                                   | `—`              | 将面板停靠到视口底部（移动端底部面板）。       |
+| `lockScroll?`          | `boolean`                                                    | `false`          | 面板打开时是否锁定页面滚动。                   |
 | `block?`               | `boolean`                                                    | `false`          | 触发元素是否占满父级宽度。                     |
 | `panelClass?`          | `string`                                                     | `''`             | 面板附加类名。                                 |
 | `panelId?`             | `string`                                                     | `—`              | 面板 id，用于 aria-controls。                  |

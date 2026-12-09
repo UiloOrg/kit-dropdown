@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UDropdown Dropdown
 
 English | [简体中文](https://github.com/UiloOrg/kit-dropdown/blob/main/README.zh-CN.md)
@@ -144,6 +151,8 @@ const items: DropdownItem[] = [
 | `label?`               | `string`                                                     | `''`             | Accessible name.                                                                |
 | `manual?`              | `boolean`                                                    | `false`          | Whether opening is controlled externally; clicking the trigger does not toggle. |
 | `matchWidth?`          | `boolean`                                                    | `false`          | Whether the panel minimum width matches the trigger.                            |
+| `dock?`                | `'bottom'`                                                   | `—`              | Dock the panel to the viewport bottom for a mobile sheet.                       |
+| `lockScroll?`          | `boolean`                                                    | `false`          | —                                                                               |
 | `block?`               | `boolean`                                                    | `false`          | Whether the trigger fills its parent width.                                     |
 | `panelClass?`          | `string`                                                     | `''`             | Extra panel class.                                                              |
 | `panelId?`             | `string`                                                     | `—`              | Panel id used by aria-controls.                                                 |

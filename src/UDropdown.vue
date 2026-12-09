@@ -1,6 +1,4 @@
 <script lang="ts">
-import type { OverlayTarget } from '@uilo/kit-overlay';
-
 /**
  * 下拉项。
  * @en Dropdown item.
@@ -83,6 +81,16 @@ export interface Props {
    */
   matchWidth?: boolean;
   /**
+   * 将面板停靠到视口底部（移动端底部面板）。
+   * @en Dock the panel to the viewport bottom for a mobile sheet.
+   */
+  dock?: 'bottom';
+  /**
+   * 面板打开时是否锁定页面滚动。
+   * @default false
+   */
+  lockScroll?: boolean;
+  /**
    * 触发元素是否占满父级宽度。
    * @default false
    */
@@ -143,10 +151,16 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useAnchorStyle, useDismiss, useOverlayContainer, type Placement } from '@uilo/kit-overlay';
-import { computed, nextTick, ref, watch } from 'vue';
 import { useComponentProps } from '@uilo/kit-config';
+import { useAnchorStyle, useDismiss, useOverlayContainer, useScrollLock } from '@uilo/kit-overlay';
+import { computed, nextTick, ref, watch } from 'vue';
+
+import type { OverlayTarget, Placement } from '@uilo/kit-overlay';
+
 const rawProps = withDefaults(defineProps<Props & { inline?: boolean }>(), {
+  appendTo: undefined,
+  dock: undefined,
+  lockScroll: false,
   items: () => [],
   open: false,
   placement: 'bottom-start',
@@ -213,6 +227,17 @@ const style = useAnchorStyle(triggerEl, resolvedPlacement, {
 });
 const panelStyle = computed(() => {
   if (props.inline) return undefined;
+  if (props.dock === 'bottom') {
+    return {
+      position: 'fixed',
+      top: 'auto',
+      right: '0',
+      bottom: '0',
+      left: '0',
+      width: '100%',
+      maxWidth: 'calc(100vw - var(--uilo-space-4))',
+    };
+  }
   const base = { ...style.value };
   const width = panelEl.value?.offsetWidth ?? 0;
   if (width && typeof window !== 'undefined') {
@@ -226,6 +251,7 @@ const panelStyle = computed(() => {
 
 const close = (): void => emit('update:open', false);
 const active = computed(() => resolvedOpen.value && !props.inline);
+useScrollLock(computed(() => props.lockScroll && active.value));
 useDismiss({ active, onDismiss: close, ignore: [triggerEl, panelEl] });
 
 const toggle = (): void => emit('update:open', !props.open);
@@ -311,7 +337,7 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close, 
       :id="panelId"
       ref="panelEl"
       class="u-dropdown"
-      :class="[panelClass, { 'is-inline': inline }]"
+      :class="[panelClass, { 'is-inline': inline, 'is-docked': dock === 'bottom' }]"
       :style="panelStyle"
       :role="contentRole"
       v-bind="{
@@ -356,11 +382,28 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close, 
   display: inline-flex;
 }
 
+.u-dropdown.is-docked .u-dropdown__item {
+  justify-content: center;
+  text-align: center;
+}
+
+.u-dropdown.is-docked {
+  max-height: min(80dvh, var(--uilo-size-640));
+  padding-bottom: max(var(--uilo-space-2), var(--uilo-safe-area-bottom));
+  border-radius: var(--uilo-radius-lg) var(--uilo-radius-lg) 0 0;
+  box-shadow: var(--uilo-shadow-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .u-dropdown {
   display: flex;
   flex-direction: column;
   min-width: var(--uilo-size-160);
+  max-height: min(70dvh, var(--uilo-size-480));
   padding: var(--uilo-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
@@ -408,8 +451,10 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close, 
   text-align: left;
 }
 
-.u-dropdown__item:hover:where(:not(:disabled)) {
-  background: var(--uilo-color-bg-accent);
+@media (hover: hover) and (pointer: fine) {
+  .u-dropdown__item:hover:where(:not(:disabled)) {
+    background: var(--uilo-color-bg-accent);
+  }
 }
 
 .u-dropdown__item.is-danger {
@@ -419,10 +464,5 @@ defineExpose({ trigger: triggerEl, panel: panelEl, isOpen: resolvedOpen, close, 
 .u-dropdown__item:disabled {
   color: var(--uilo-color-text-disabled);
   cursor: not-allowed;
-}
-
-.u-dropdown__item:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 </style>

@@ -125,3 +125,18 @@ describe('inline 预览', () => {
     wrapper.unmount();
   });
 });
+
+it('dock=bottom 时面板停靠视口底部', async () => {
+  const wrapper = mount(UDropdown, {
+    props: { items, open: true, dock: 'bottom' },
+    slots: { default: '更多' },
+    attachTo: document.body,
+  });
+  await nextTick();
+  const panel = document.body.querySelector('.u-dropdown') as HTMLElement;
+  expect(panel.classList.contains('is-docked')).toBe(true);
+  expect(panel.style.position).toBe('fixed');
+  expect(panel.style.bottom).toBe('0px');
+  expect(panel.style.width).toBe('100%');
+  wrapper.unmount();
+});
