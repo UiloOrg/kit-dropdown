@@ -16,7 +16,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
-- 文档：[uilo.dev/zh-CN/components/dropdown](https://uilo.dev/zh-CN/components/dropdown)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/dropdown](https://uiloorg.github.io/kit/zh-CN/components/dropdown)
 
 ## 安装
 
