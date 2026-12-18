@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 
 import { UDropdown } from '../src';
@@ -48,6 +48,8 @@ describe('UDropdown', () => {
     expect(document.activeElement?.textContent?.trim()).toBe('A');
     panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
     expect(document.activeElement?.textContent?.trim()).toBe('C');
+    panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    expect(document.activeElement?.textContent?.trim()).toBe('A');
     panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(wrapper.emitted('update:open')).toEqual([[false]]);
     wrapper.unmount();
@@ -113,6 +115,22 @@ describe('UDropdown', () => {
     const wrapper = mount(UDropdown, { props: { items }, slots: { default: '更多' } });
     await wrapper.find('.u-dropdown__trigger').trigger('keydown', { key: 'ArrowDown' });
     expect(wrapper.emitted('update:open')?.[0]).toEqual([true]);
+    wrapper.unmount();
+  });
+
+  it('受控打开时刷新定位并聚焦首个可用项，关闭后清理面板尺寸', async () => {
+    const wrapper = mount(UDropdown, {
+      props: { items, open: false },
+      slots: { default: '更多' },
+      attachTo: document.body,
+    });
+    await wrapper.setProps({ open: true });
+    await vi.waitFor(() => expect(document.activeElement?.textContent?.trim()).toBe('A'), {
+      timeout: 3000,
+    });
+    await wrapper.setProps({ open: false });
+    await nextTick();
+    expect(document.body.querySelector('.u-dropdown')).toBeNull();
     wrapper.unmount();
   });
 });
