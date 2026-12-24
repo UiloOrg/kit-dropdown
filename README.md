@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-dropdown/blob/main/READM
 Action menu expanded from a trigger with groups, keyboard navigation, custom content and list semantics.
 
 - Category: Overlay
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
 - Documentation: [uiloorg.github.io/kit/components/dropdown](https://uiloorg.github.io/kit/components/dropdown)
 

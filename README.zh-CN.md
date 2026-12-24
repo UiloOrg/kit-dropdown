@@ -12,7 +12,6 @@
 触发器展开的操作菜单，支持分组、键盘导航、自定义内容与列表语义。
 
 - 分类：浮层
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-dropdown](https://github.com/UiloOrg/kit-dropdown)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/dropdown](https://uiloorg.github.io/kit/zh-CN/components/dropdown)
 
