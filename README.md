@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -183,6 +183,14 @@ const items: DropdownItem[] = [
 | `item`    | `item: DropdownItem`<br>`index: number` | Custom menu item content; the scope provides the current item and index. |
 
 ### Type definitions
+
+#### `OverlayTarget`
+
+Overlay target: element, selector, or null for the default overlay container.
+
+```ts
+HTMLElement | string | null | undefined;
+```
 
 #### `DropdownItem`
 
