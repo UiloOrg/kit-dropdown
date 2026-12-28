@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-dropdown/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-dropdown/compare/ba7d24dbf25b821a361feaa16116f2c1317752d5...v1.0.0) (2026-12-25)
 
 ### 新功能
 
@@ -7,7 +9,9 @@
 * **dropdown:** allow disabling adaptive flip ([7d7d2f3](https://github.com/UiloOrg/kit-dropdown/commit/7d7d2f38d72efe1255126e3f5d5f276b6decd80c))
 * **mobile:** 适配移动端触控与尺寸 ([48fa523](https://github.com/UiloOrg/kit-dropdown/commit/48fa52375c659805f908a7d3bc85da7182a3d100))
 * **overlay:** 完善 dropdown 组件实现、示例与文档 ([b578ab8](https://github.com/UiloOrg/kit-dropdown/commit/b578ab850f73cf4beba08fd1784a1ae1a0bf60db))
+* 接入 conventional-changelog 双语更新日志 ([946de7c](https://github.com/UiloOrg/kit-dropdown/commit/946de7ce8012ba27140f78e532a74fce423d5e97))
 * 独立 dropdown 组件仓 ([ba7d24d](https://github.com/UiloOrg/kit-dropdown/commit/ba7d24dbf25b821a361feaa16116f2c1317752d5))
+* 适配响应式单位、移动端交互与品牌资源 ([c491b44](https://github.com/UiloOrg/kit-dropdown/commit/c491b448e682727369eae12fd95db34408d0811b))
 
 ### 缺陷修复
 
